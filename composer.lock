@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "54a0cf2e71299da820dc97d409e0219e",
+    "content-hash": "07ad36a9d652bf67a094b41500996b60",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -145,16 +145,16 @@
         },
         {
             "name": "axolotl-pm/bedrock-protocol",
-            "version": "64.0.1+bedrock-1.26.60",
+            "version": "64.0.2+bedrock-1.26.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockProtocol.git",
-                "reference": "cfbe298338c41fe3b15a46b41be1e2a62aebf825"
+                "reference": "316192185881019847caad9961d9f9cd4dfeb788"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/cfbe298338c41fe3b15a46b41be1e2a62aebf825",
-                "reference": "cfbe298338c41fe3b15a46b41be1e2a62aebf825",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/316192185881019847caad9961d9f9cd4dfeb788",
+                "reference": "316192185881019847caad9961d9f9cd4dfeb788",
                 "shasum": ""
             },
             "require": {
@@ -186,9 +186,9 @@
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "support": {
                 "issues": "https://github.com/axolotl-pm/BedrockProtocol/issues",
-                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.1+bedrock-1.26.60"
+                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.2+bedrock-1.26.60"
             },
-            "time": "2026-11-14T01:53:43+00:00"
+            "time": "2026-12-01T07:32:47+00:00"
         },
         {
             "name": "axolotl-pm/nethernet",
@@ -1344,8 +1344,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-19T10:31:11+00:00",
-            "published-time": "2026-11-19T10:31:27+00:00"
+            "time": "2026-11-19T10:31:11+00:00"
         },
         {
             "name": "phpstan/phpstan-phpunit",
@@ -2988,5 +2987,5 @@
     "platform-overrides": {
         "php": "8.5.0"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
