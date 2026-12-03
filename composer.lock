@@ -97,12 +97,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockData.git",
-                "reference": "9af44b28eaf4a3437aee3e1f4b4be216a136c767"
+                "reference": "3f2f566c8c066b6dbc56ea44e2263b49d2a3be7e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockData/zipball/9af44b28eaf4a3437aee3e1f4b4be216a136c767",
-                "reference": "9af44b28eaf4a3437aee3e1f4b4be216a136c767",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockData/zipball/3f2f566c8c066b6dbc56ea44e2263b49d2a3be7e",
+                "reference": "3f2f566c8c066b6dbc56ea44e2263b49d2a3be7e",
                 "shasum": ""
             },
             "type": "library",
@@ -115,7 +115,7 @@
                 "issues": "https://github.com/axolotl-pm/BedrockData/issues",
                 "source": "https://github.com/axolotl-pm/BedrockData/tree/bedrock-1.26.70"
             },
-            "time": "2026-11-11T02:32:43+00:00"
+            "time": "2026-11-18T00:09:59+00:00"
         },
         {
             "name": "axolotl-pm/bedrock-item-upgrade-schema",
@@ -145,16 +145,16 @@
         },
         {
             "name": "axolotl-pm/bedrock-protocol",
-            "version": "64.0.0+bedrock-1.26.60",
+            "version": "dev-bedrock-1.26.70",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockProtocol.git",
-                "reference": "f9d8b40da3940cef8242b0da34ba41fe49ea7364"
+                "reference": "90b40fb38527db151d5979d241b2a5b785341140"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/f9d8b40da3940cef8242b0da34ba41fe49ea7364",
-                "reference": "f9d8b40da3940cef8242b0da34ba41fe49ea7364",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/90b40fb38527db151d5979d241b2a5b785341140",
+                "reference": "90b40fb38527db151d5979d241b2a5b785341140",
                 "shasum": ""
             },
             "require": {
@@ -186,9 +186,9 @@
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "support": {
                 "issues": "https://github.com/axolotl-pm/BedrockProtocol/issues",
-                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/64.0.0+bedrock-1.26.60"
+                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/bedrock-1.26.70"
             },
-            "time": "2026-10-26T06:25:21+00:00"
+            "time": "2026-12-03T02:29:10+00:00"
         },
         {
             "name": "axolotl-pm/nethernet",
