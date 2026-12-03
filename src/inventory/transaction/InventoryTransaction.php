@@ -266,9 +266,9 @@ class InventoryTransaction{
 
 			$sourceItem = $action->getSourceItem();
 			$lockMode = $sourceItem->getLockMode();
-			if($lockMode === ItemLockMode::LOCK_IN_INVENTORY && $this->isPlayerInventory($action->getInventory())){
+			if($lockMode === ItemLockMode::LOCK_IN_INVENTORY && $this->source->isPermanentInventory($action->getInventory())){
 				foreach($this->actions as $otherAction){
-					if($otherAction === $action || !($otherAction instanceof SlotChangeAction) || $this->isPlayerInventory($otherAction->getInventory())){
+					if($otherAction === $action || !($otherAction instanceof SlotChangeAction) || $this->source->isPermanentInventory($otherAction->getInventory())){
 						continue;
 					}
 					if($otherAction->getTargetItem()->canStackWith($sourceItem)){
@@ -277,10 +277,6 @@ class InventoryTransaction{
 				}
 			}
 		}
-	}
-
-	protected function isPlayerInventory(Inventory $inventory) : bool{
-		return $this->source->isPermanentInventory($inventory);
 	}
 
 	/**
