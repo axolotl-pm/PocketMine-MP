@@ -28,6 +28,7 @@ use pocketmine\block\VanillaBlocks;
 use pocketmine\entity\Location;
 use pocketmine\entity\object\FallingBlock;
 use pocketmine\math\Facing;
+use pocketmine\network\mcpe\protocol\UpdateBlockSyncedPacket;
 use pocketmine\utils\AssumptionFailedError;
 use pocketmine\world\Position;
 use pocketmine\world\sound\Sound;
@@ -53,6 +54,7 @@ trait FallableTrait{
 
 			$fall = new FallingBlock(Location::fromObject($pos->add(0.5, 0, 0.5), $world), $block);
 			$fall->spawnToAll();
+			$fall->syncBlockTransition($pos, VanillaBlocks::AIR(), UpdateBlockSyncedPacket::TYPE_CREATE);
 		}
 	}
 

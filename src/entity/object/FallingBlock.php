@@ -41,12 +41,19 @@ use pocketmine\nbt\tag\ByteTag;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\nbt\tag\IntTag;
 use pocketmine\network\mcpe\convert\TypeConverter;
+use pocketmine\network\mcpe\NetworkBroadcastUtils;
+use pocketmine\network\mcpe\protocol\types\BlockPosition;
 use pocketmine\network\mcpe\protocol\types\entity\EntityIds;
 use pocketmine\network\mcpe\protocol\types\entity\EntityMetadataCollection;
 use pocketmine\network\mcpe\protocol\types\entity\EntityMetadataProperties;
+use pocketmine\network\mcpe\protocol\UpdateBlockPacket;
+use pocketmine\network\mcpe\protocol\UpdateBlockSyncedPacket;
+use pocketmine\player\Player;
+use pocketmine\world\format\Chunk;
 use pocketmine\world\format\io\GlobalBlockStateHandlers;
 use pocketmine\world\sound\BlockBreakSound;
 use function abs;
+use function array_filter;
 use function min;
 use function round;
 
@@ -153,6 +160,7 @@ class FallingBlock extends Entity{
 					if(!$ev->isCancelled()){
 						$b = $ev->getTo();
 						$world->setBlock($pos, $b);
+						$this->syncBlockTransition($pos, $b, UpdateBlockSyncedPacket::TYPE_DESTROY);
 						if($this->onGround && $b instanceof Fallable && ($sound = $b->getLandSound()) !== null){
 							$world->addSound($pos->add(0.5, 0.5, 0.5), $sound);
 						}
@@ -186,6 +194,23 @@ class FallingBlock extends Entity{
 
 	public function getBlock() : Block{
 		return $this->block;
+	}
+
+	public function syncBlockTransition(Vector3 $position, Block $newBlock, int $transitionType) : void{
+		$packet = new UpdateBlockSyncedPacket();
+		$packet->blockPosition = BlockPosition::fromVector3($position);
+		$blockTranslator = TypeConverter::getInstance()->getBlockTranslator();
+		$packet->blockRuntimeId = $blockTranslator->internalIdToNetworkId($newBlock->getStateId());
+		$packet->flags = UpdateBlockPacket::FLAG_NETWORK;
+		$packet->dataLayerId = UpdateBlockPacket::DATA_LAYER_NORMAL;
+		$packet->actorUniqueId = $this->getId();
+		$packet->updateType = $transitionType;
+
+		//This must reach entity viewers before a landing despawns the actor.
+		$chunkX = $position->getFloorX() >> Chunk::COORD_BIT_SIZE;
+		$chunkZ = $position->getFloorZ() >> Chunk::COORD_BIT_SIZE;
+		$viewers = array_filter($this->getViewers(), static fn(Player $player) => $player->hasReceivedChunk($chunkX, $chunkZ));
+		NetworkBroadcastUtils::broadcastPackets($viewers, [$packet]);
 	}
 
 	public function saveNBT() : CompoundTag{
