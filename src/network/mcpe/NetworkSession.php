@@ -61,6 +61,7 @@ use pocketmine\network\mcpe\handler\ResourcePacksPacketHandler;
 use pocketmine\network\mcpe\handler\SessionStartPacketHandler;
 use pocketmine\network\mcpe\handler\SpawnResponsePacketHandler;
 use pocketmine\network\mcpe\protocol\AvailableCommandsPacket;
+use pocketmine\network\mcpe\protocol\BlockActorDataPacket;
 use pocketmine\network\mcpe\protocol\ChunkRadiusUpdatedPacket;
 use pocketmine\network\mcpe\protocol\ClientboundCloseFormPacket;
 use pocketmine\network\mcpe\protocol\ClientboundPacket;
@@ -154,6 +155,8 @@ class NetworkSession{
 	private const INCOMING_GAME_PACKETS_BUFFER_TICKS = 100;
 
 	private const INCOMING_PACKET_BATCH_HARD_LIMIT = 300;
+
+	private const MAX_BLOCK_ACTOR_DATA_PACKET_SIZE = 64 * 1024;
 
 	private PacketRateLimiter $packetBatchLimiter;
 	private PacketRateLimiter $gamePacketLimiter;
@@ -533,13 +536,20 @@ class NetworkSession{
 				return;
 			}
 
+			if($packet instanceof BlockActorDataPacket && strlen($buffer) > self::MAX_BLOCK_ACTOR_DATA_PACKET_SIZE){
+				//NBT is very expensive to decode in terms of memory, and the client only uses this to edit signs
+				throw new PacketHandlingException("BlockActorDataPacket too large (" . strlen($buffer) . " bytes, max " . self::MAX_BLOCK_ACTOR_DATA_PACKET_SIZE . " bytes)");
+			}
+
 			$decodeTimings = Timings::getDecodeDataPacketTimings($packet);
 			$decodeTimings->startTiming();
 			try{
 				$stream = new ByteBufferReader($buffer);
 				try{
 					$packet->decode($stream);
-				}catch(PacketDecodeException $e){
+				}catch(PacketDecodeException | \InvalidArgumentException $e){
+					//some protocol types validate their inputs with InvalidArgumentException, which the decoder
+					//doesn't always convert - this must not be allowed to crash the server
 					throw PacketHandlingException::wrap($e);
 				}
 				if($stream->getUnreadLength() > 0){

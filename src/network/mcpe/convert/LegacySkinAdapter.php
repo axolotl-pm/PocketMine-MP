@@ -33,9 +33,15 @@ use function json_decode;
 use function json_encode;
 use function random_bytes;
 use function str_repeat;
+use function strlen;
 use const JSON_THROW_ON_ERROR;
 
 class LegacySkinAdapter implements SkinAdapter{
+	/**
+	 * Maximum size of geometry data accepted from clients. Geometry is decoded and re-encoded on the main thread, so
+	 * this must not be allowed to get too big.
+	 */
+	private const MAX_CLIENT_GEOMETRY_DATA_SIZE = 1024 * 1024;
 
 	public function toSkinData(Skin $skin) : SkinData{
 		$capeData = $skin->getCapeData();
@@ -62,6 +68,11 @@ class LegacySkinAdapter implements SkinAdapter{
 	public function fromSkinData(SkinData $data) : Skin{
 		if($data->isPersona()){
 			return new Skin("Standard_Custom", str_repeat(random_bytes(3) . "\xff", 4096));
+		}
+
+		$geometryDataSize = strlen($data->getGeometryDataJson());
+		if($geometryDataSize > self::MAX_CLIENT_GEOMETRY_DATA_SIZE){
+			throw new InvalidSkinException("Geometry data must be at most " . self::MAX_CLIENT_GEOMETRY_DATA_SIZE . " bytes, but have $geometryDataSize bytes");
 		}
 
 		$capeData = $data->isPersonaCapeOnClassic() ? "" : $data->getCapeImage()->getData();
