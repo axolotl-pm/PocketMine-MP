@@ -40,10 +40,24 @@ class BlockPunchParticle implements Particle{
 	){}
 
 	public function encode(Vector3 $pos) : array{
+		$blockTranslator = TypeConverter::getInstance()->getBlockTranslator();
+		$networkId = $blockTranslator->internalIdToNetworkId($this->block->getStateId());
+		if($blockTranslator->useBlockNetworkIdsHashes()){
+			$eventId = match($this->face){
+				Facing::DOWN => LevelEvent::PARTICLE_PUNCH_BLOCK_DOWN,
+				Facing::UP => LevelEvent::PARTICLE_PUNCH_BLOCK_UP,
+				Facing::NORTH => LevelEvent::PARTICLE_PUNCH_BLOCK_NORTH,
+				Facing::SOUTH => LevelEvent::PARTICLE_PUNCH_BLOCK_SOUTH,
+				Facing::WEST => LevelEvent::PARTICLE_PUNCH_BLOCK_WEST,
+				Facing::EAST => LevelEvent::PARTICLE_PUNCH_BLOCK_EAST,
+			};
+			return [LevelEventPacket::create($eventId, $networkId, $pos)];
+		}
 		return [LevelEventPacket::create(
 			LevelEvent::PARTICLE_PUNCH_BLOCK,
 			//TODO: dodgy use of internal value for protocol - this should be properly translated
-			TypeConverter::getInstance()->getBlockTranslator()->internalIdToNetworkId($this->block->getStateId()) | ($this->face->value << 24), $pos)
-		];
+			$networkId | ($this->face->value << 24),
+			$pos
+		)];
 	}
 }
