@@ -51,7 +51,7 @@ final class SessionStartPacketHandler extends PacketHandler{
 			return true;
 		}
 
-		$recoveryProfile = match(strtolower($this->server->getConfigGroup()->getConfigString(YmlServerProperties::TRANSPORT_NETHERNET_SCTP_RECOVERY_PROFILE, "DEFAULT"))){
+		$recoveryProfile = match(strtolower($this->server->getConfigGroup()->getConfigString(YmlServerProperties::TRANSPORT_NETHERNET_SCTP_RECOVERY_PROFILE, "FAST"))){
 			"balanced" => SCTPRecoveryProfile::BALANCED,
 			"fast" => SCTPRecoveryProfile::FAST,
 			default => SCTPRecoveryProfile::DEFAULT

@@ -144,7 +144,7 @@ transport:
     #BALANCED: Retransmits and acknowledges faster than DEFAULT while maintaining jitter tolerance. Reduces stalls with minimal downside.
     #FAST: Retransmits and acknowledges almost immediately,
     #with lower retry delays. Minimizes stalls on packet loss, but may trigger unnecessary retransmissions on jittery connections, reducing throughput.
-    sctp-recovery-profile: DEFAULT
+    sctp-recovery-profile: FAST
 
     #Built-in signaling channels: HTTP signaling endpoint (GET/POST /v1/join) and LAN broadcast discovery.
     builtin-signaling:
