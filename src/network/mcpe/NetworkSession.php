@@ -226,6 +226,7 @@ class NetworkSession{
 		private TypeConverter $typeConverter,
 		private string $ip,
 		private int $port,
+		//TODO: the transport-specific parameters below don't belong here, they should be provided by the transport instead
 		private ?TransportIdentityKey $transportIdentityKey = null,
 		private bool $transportEncrypted = false,
 		SCTPRecoveryProfile $sctpRecoveryProfile = SCTPRecoveryProfile::FAST
