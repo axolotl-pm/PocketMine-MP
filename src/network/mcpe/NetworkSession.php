@@ -101,6 +101,7 @@ use pocketmine\network\mcpe\protocol\types\DimensionIds;
 use pocketmine\network\mcpe\protocol\types\DisconnectReason;
 use pocketmine\network\mcpe\protocol\types\PlayerListEntry;
 use pocketmine\network\mcpe\protocol\types\PlayerPermissions;
+use pocketmine\network\mcpe\protocol\types\SCTPRecoveryProfile;
 use pocketmine\network\mcpe\protocol\UpdateAbilitiesPacket;
 use pocketmine\network\mcpe\protocol\UpdateAdventureSettingsPacket;
 use pocketmine\network\NetworkSessionManager;
@@ -226,7 +227,8 @@ class NetworkSession{
 		private string $ip,
 		private int $port,
 		private ?TransportIdentityKey $transportIdentityKey = null,
-		private bool $transportEncrypted = false
+		private bool $transportEncrypted = false,
+		SCTPRecoveryProfile $sctpRecoveryProfile = SCTPRecoveryProfile::FAST
 	){
 		$this->logger = new \PrefixedLogger($this->server->getLogger(), $this->getLogPrefix());
 
@@ -239,9 +241,9 @@ class NetworkSession{
 		$this->gamePacketLimiter = new PacketRateLimiter("Game Packets", self::INCOMING_GAME_PACKETS_PER_TICK, self::INCOMING_GAME_PACKETS_BUFFER_TICKS);
 
 		$this->setHandler(new SessionStartPacketHandler(
-			$this->server,
 			$this,
-			$this->onSessionStartSuccess(...)
+			$this->onSessionStartSuccess(...),
+			$sctpRecoveryProfile
 		));
 
 		$this->manager->add($this);
