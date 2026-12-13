@@ -30,8 +30,7 @@ use pocketmine\item\Item;
 use pocketmine\math\Facing;
 use pocketmine\math\Vector3;
 use pocketmine\player\Player;
-use function array_rand;
-use function count;
+use function shuffle;
 
 final class RedShrub extends Flowable{
 	use StaticSupportTrait;
@@ -46,17 +45,14 @@ final class RedShrub extends Flowable{
 
 	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
 		if($item instanceof Fertilizer){
-			$validSides = [];
-			foreach(Facing::HORIZONTAL as $side){
+			$faces = Facing::HORIZONTAL;
+			shuffle($faces);
+			foreach($faces as $side){
 				$neighbor = $this->getSide($side);
-
-				if($neighbor->getTypeId() === BlockTypeIds::AIR && $this->canBeSupportedAt($neighbor)){
-					$validSides[] = $neighbor;
+				if($neighbor->canBeReplaced() && !$neighbor instanceof RedShrub && $this->canBeSupportedAt($neighbor)){
+					BlockEventHelper::grow($neighbor, VanillaBlocks::RED_SHRUB(), $player);
+					break;
 				}
-			}
-
-			if(count($validSides) > 0){
-				BlockEventHelper::grow($validSides[array_rand($validSides)], VanillaBlocks::RED_SHRUB(), $player);
 			}
 
 			$item->pop();

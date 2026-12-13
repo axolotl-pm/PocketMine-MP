@@ -906,7 +906,6 @@ final class BlockTypeIds{
 	public const ORANGE_POPLAR_LEAVES = 10874;
 	public const RED_POPLAR_LEAVES = 10875;
 	public const YELLOW_POPLAR_LEAVES = 10876;
-
 	public const RED_SHRUB = 10877;
 	public const CONCRETE_SLAB = 10878;
 	public const CONCRETE_STAIRS = 10879;
