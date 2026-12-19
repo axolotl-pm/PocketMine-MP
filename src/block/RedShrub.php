@@ -49,14 +49,16 @@ final class RedShrub extends Flowable{
 			shuffle($faces);
 			foreach($faces as $side){
 				$neighbor = $this->getSide($side);
-				if($neighbor->canBeReplaced() && !$neighbor instanceof RedShrub && $this->canBeSupportedAt($neighbor)){
-					BlockEventHelper::grow($neighbor, VanillaBlocks::RED_SHRUB(), $player);
-					break;
+				if($neighbor->canBeReplaced() && $neighbor->getTypeId() !== $this->getTypeId() && $this->canBeSupportedAt($neighbor)){
+					if(BlockEventHelper::grow($neighbor, VanillaBlocks::RED_SHRUB(), $player)){
+						$item->pop();
+						return true;
+					}
+					return false;
 				}
 			}
 
-			$item->pop();
-			return true;
+			return false;
 		}
 
 		return parent::onInteract($item, $face, $clickVector, $player, $returnedItems);
