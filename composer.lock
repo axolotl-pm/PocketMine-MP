@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5df7c1cfac57ff73b3c8beaf7cc77b1b",
+    "content-hash": "cb6fa21f2aeb7f11da1879b14c6d48b7",
     "packages": [
         {
             "name": "adhocore/json-comment",
@@ -93,16 +93,16 @@
         },
         {
             "name": "axolotl-pm/bedrock-data",
-            "version": "6.11.0",
+            "version": "dev-bedrock-1.27.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockData.git",
-                "reference": "f02aa5bd4d07417e04e51f51ab0f21a7b6785263"
+                "reference": "57e9b1d5cbc59beb67a6f578a4685a15abc637ed"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockData/zipball/f02aa5bd4d07417e04e51f51ab0f21a7b6785263",
-                "reference": "f02aa5bd4d07417e04e51f51ab0f21a7b6785263",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockData/zipball/57e9b1d5cbc59beb67a6f578a4685a15abc637ed",
+                "reference": "57e9b1d5cbc59beb67a6f578a4685a15abc637ed",
                 "shasum": ""
             },
             "type": "library",
@@ -113,9 +113,9 @@
             "description": "Blobs of data generated from Minecraft: Bedrock Edition, used by PocketMine-MP",
             "support": {
                 "issues": "https://github.com/axolotl-pm/BedrockData/issues",
-                "source": "https://github.com/axolotl-pm/BedrockData/tree/6.11.0"
+                "source": "https://github.com/axolotl-pm/BedrockData/tree/bedrock-1.27.0"
             },
-            "time": "2026-12-09T09:46:29+00:00"
+            "time": "2026-12-19T12:58:55+00:00"
         },
         {
             "name": "axolotl-pm/bedrock-item-upgrade-schema",
@@ -145,16 +145,16 @@
         },
         {
             "name": "axolotl-pm/bedrock-protocol",
-            "version": "65.0.0+bedrock-1.26.70",
+            "version": "dev-bedrock-1.27.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/axolotl-pm/BedrockProtocol.git",
-                "reference": "b524414e244d6e1cf6c5ab3006614fcf8d6d9a28"
+                "reference": "ff305278a8004dd027415d593c743f2937a4e70e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/b524414e244d6e1cf6c5ab3006614fcf8d6d9a28",
-                "reference": "b524414e244d6e1cf6c5ab3006614fcf8d6d9a28",
+                "url": "https://api.github.com/repos/axolotl-pm/BedrockProtocol/zipball/ff305278a8004dd027415d593c743f2937a4e70e",
+                "reference": "ff305278a8004dd027415d593c743f2937a4e70e",
                 "shasum": ""
             },
             "require": {
@@ -186,9 +186,9 @@
             "description": "An implementation of the Minecraft: Bedrock Edition protocol in PHP",
             "support": {
                 "issues": "https://github.com/axolotl-pm/BedrockProtocol/issues",
-                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/65.0.0+bedrock-1.26.70"
+                "source": "https://github.com/axolotl-pm/BedrockProtocol/tree/bedrock-1.27.0"
             },
-            "time": "2026-12-09T09:59:50+00:00"
+            "time": "2026-12-19T12:59:37+00:00"
         },
         {
             "name": "axolotl-pm/nethernet",
@@ -2876,7 +2876,10 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "axolotl-pm/bedrock-data": 20,
+        "axolotl-pm/bedrock-protocol": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
