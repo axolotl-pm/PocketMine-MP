@@ -23,8 +23,8 @@ declare(strict_types=1);
 
 namespace pocketmine\item;
 
-enum ItemLockMode : int{
-	case NONE = 0;
-	case LOCK_IN_SLOT = 1;
-	case LOCK_IN_INVENTORY = 2;
+enum ItemLockMode{
+	case NONE;
+	case LOCK_IN_SLOT;
+	case LOCK_IN_INVENTORY;
 }

@@ -31,6 +31,7 @@ use pocketmine\block\BlockBreakInfo;
 use pocketmine\block\BlockToolType;
 use pocketmine\block\VanillaBlocks;
 use pocketmine\data\bedrock\EnchantmentIdMap;
+use pocketmine\data\bedrock\ItemLockModeIdMap;
 use pocketmine\data\bedrock\item\ItemTypeDeserializeException;
 use pocketmine\data\runtime\RuntimeDataDescriber;
 use pocketmine\data\runtime\RuntimeDataWriter;
@@ -237,6 +238,9 @@ class Item implements \JsonSerializable{
 		return $this->lockMode;
 	}
 
+	/**
+	 * @return $this
+	 */
 	public function setLockMode(ItemLockMode $lockMode) : self{
 		$this->lockMode = $lockMode;
 		return $this;
@@ -349,7 +353,7 @@ class Item implements \JsonSerializable{
 		}
 
 		if(($lockValue = $tag->getTag(self::TAG_ITEM_LOCK)) instanceof ByteTag){
-			$this->lockMode = ItemLockMode::tryFrom($lockValue->getValue()) ?? ItemLockMode::NONE;
+			$this->lockMode = ItemLockModeIdMap::getInstance()->fromId($lockValue->getValue()) ?? ItemLockMode::NONE;
 		}else{
 			$this->lockMode = ItemLockMode::NONE;
 		}
@@ -419,7 +423,7 @@ class Item implements \JsonSerializable{
 		}
 
 		if($this->lockMode !== ItemLockMode::NONE){
-			$tag->setByte(self::TAG_ITEM_LOCK, $this->lockMode->value);
+			$tag->setByte(self::TAG_ITEM_LOCK, ItemLockModeIdMap::getInstance()->toId($this->lockMode));
 		}else{
 			$tag->removeTag(self::TAG_ITEM_LOCK);
 		}
