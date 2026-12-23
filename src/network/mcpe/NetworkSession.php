@@ -102,6 +102,7 @@ use pocketmine\network\mcpe\protocol\types\DisconnectReason;
 use pocketmine\network\mcpe\protocol\types\PlayerListEntry;
 use pocketmine\network\mcpe\protocol\types\PlayerPermissions;
 use pocketmine\network\mcpe\protocol\types\SCTPRecoveryProfile;
+use pocketmine\network\mcpe\protocol\types\TransferPlayerUIOptions;
 use pocketmine\network\mcpe\protocol\UpdateAbilitiesPacket;
 use pocketmine\network\mcpe\protocol\UpdateAdventureSettingsPacket;
 use pocketmine\network\NetworkSessionManager;
@@ -113,6 +114,7 @@ use pocketmine\permission\DefaultPermissions;
 use pocketmine\player\GameMode;
 use pocketmine\player\Player;
 use pocketmine\player\PlayerInfo;
+use pocketmine\player\PlayerTransferOptions;
 use pocketmine\player\UsedChunkStatus;
 use pocketmine\player\XboxLivePlayerInfo;
 use pocketmine\promise\Promise;
@@ -880,14 +882,25 @@ class NetworkSession{
 	/**
 	 * Instructs the remote client to connect to a different server.
 	 */
-	public function transfer(string $ip, int $port, Translatable|string|null $reason = null) : void{
-		$reason ??= KnownTranslationFactory::pocketmine_disconnect_transfer();
-		$this->tryDisconnect(function() use ($ip, $port, $reason) : void{
-			//TODO: API for serverTransferSettings
-			$this->sendDataPacket(TransferPacket::create($ip, $port, false, null, null), true);
-			if($this->player !== null){
-				$this->player->onPostDisconnect($reason, null);
-			}
+	public function transfer(PlayerTransferOptions $options) : void{
+		$reason = $options->getDisconnectMessage();
+		$this->tryDisconnect(function() use ($options, $reason) : void{
+			$this->sendDataPacket(TransferPacket::create(
+				$options->getAddress(),
+				$options->getPort(),
+				false,
+				null,
+				new TransferPlayerUIOptions(
+					$options->getTitleText(),
+					$options->getBodyText(),
+					$options->getTitleVisible(),
+					$options->getBodyVisible(),
+					$options->getCancelButtonText(),
+					$options->getCancelButtonVisible(),
+					$options->getCancelButtonDelaySeconds()
+				)
+			), true);
+			$this->player?->onPostDisconnect($reason, null);
 		}, $reason);
 	}
 

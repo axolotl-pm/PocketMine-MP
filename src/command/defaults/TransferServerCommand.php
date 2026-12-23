@@ -28,6 +28,7 @@ use pocketmine\command\utils\InvalidCommandSyntaxException;
 use pocketmine\lang\KnownTranslationFactory;
 use pocketmine\permission\DefaultPermissionNames;
 use pocketmine\player\Player;
+use pocketmine\player\PlayerTransferOptions;
 use pocketmine\utils\TextFormat;
 use function count;
 
@@ -52,7 +53,7 @@ class TransferServerCommand extends VanillaCommand{
 			return false;
 		}
 
-		$sender->transfer($args[0], (int) ($args[1] ?? 19132));
+		$sender->transfer(PlayerTransferOptions::create($args[0], (int) ($args[1] ?? 19132)));
 
 		return true;
 	}
