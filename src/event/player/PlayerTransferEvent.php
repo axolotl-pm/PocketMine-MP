@@ -46,8 +46,6 @@ class PlayerTransferEvent extends PlayerEvent implements Cancellable{
 	 * Returns the transfer options for this event.
 	 *
 	 * Options contain destination server address, port and other information that will be sent to the player when transferring.
-	 *
-	 * @return PlayerTransferOptions
 	 */
 	public function getOptions() : PlayerTransferOptions{
 		return $this->options;
