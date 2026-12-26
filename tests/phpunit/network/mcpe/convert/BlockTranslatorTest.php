@@ -30,8 +30,18 @@ use pocketmine\block\RuntimeBlockStateRegistry;
 class BlockTranslatorTest extends TestCase{
 
 	#[DoesNotPerformAssertions]
-	public function testAllBlockStatesSerialize() : void{
-		$blockTranslator = TypeConverter::getInstance()->getBlockTranslator();
+	public function testAllBlockStatesSerializeWithSequentialIds() : void{
+		$blockTranslator = (new TypeConverter(false))->getBlockTranslator();
+		self::assertFalse($blockTranslator->useBlockNetworkIdsHashes());
+		foreach(RuntimeBlockStateRegistry::getInstance()->getAllKnownStates() as $state){
+			$blockTranslator->internalIdToNetworkId($state->getStateId());
+		}
+	}
+
+	#[DoesNotPerformAssertions]
+	public function testAllBlockStatesSerializeWithHashedIds() : void{
+		$blockTranslator = (new TypeConverter(true))->getBlockTranslator();
+		self::assertTrue($blockTranslator->useBlockNetworkIdsHashes());
 		foreach(RuntimeBlockStateRegistry::getInstance()->getAllKnownStates() as $state){
 			$blockTranslator->internalIdToNetworkId($state->getStateId());
 		}

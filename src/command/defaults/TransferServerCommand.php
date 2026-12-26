@@ -31,6 +31,7 @@ use pocketmine\command\overload\StringParameter;
 use pocketmine\lang\KnownTranslationFactory;
 use pocketmine\permission\DefaultPermissionNames;
 use pocketmine\player\Player;
+use pocketmine\player\PlayerTransferOptions;
 use pocketmine\utils\TextFormat;
 
 final class TransferServerCommand{
@@ -56,6 +57,8 @@ final class TransferServerCommand{
 			return;
 		}
 
-		$sender->transfer($serverAddress, $serverPort);
+		$sender->transfer(PlayerTransferOptions::create($serverAddress, $serverPort));
+
+		return true;
 	}
 }

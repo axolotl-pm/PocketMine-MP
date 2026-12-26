@@ -27,6 +27,7 @@ use pocketmine\event\Cancellable;
 use pocketmine\event\CancellableTrait;
 use pocketmine\lang\Translatable;
 use pocketmine\player\Player;
+use pocketmine\player\PlayerTransferOptions;
 
 /**
  * Called when a player attempts to be transferred to another server, e.g. by using /transferserver.
@@ -36,52 +37,71 @@ class PlayerTransferEvent extends PlayerEvent implements Cancellable{
 
 	public function __construct(
 		Player $player,
-		protected string $address,
-		protected int $port,
-		protected Translatable|string $message
+		protected PlayerTransferOptions $options
 	){
 		$this->player = $player;
 	}
 
 	/**
+	 * Returns the transfer options for this event.
+	 *
+	 * Options contain destination server address, port and other information that will be sent to the player when transferring.
+	 */
+	public function getOptions() : PlayerTransferOptions{
+		return $this->options;
+	}
+
+	/**
 	 * Returns the destination server address. This could be an IP or a domain name.
+	 *
+	 * @deprecated Use {@link PlayerTransferOptions::getAddress()} instead.
 	 */
 	public function getAddress() : string{
-		return $this->address;
+		return $this->options->getAddress();
 	}
 
 	/**
 	 * Sets the destination server address.
+	 *
+	 * @deprecated Use {@link PlayerTransferOptions::setAddress()} instead.
 	 */
 	public function setAddress(string $address) : void{
-		$this->address = $address;
+		$this->options->setAddress($address);
 	}
 
 	/**
 	 * Returns the destination server port.
+	 *
+	 * @deprecated Use {@link PlayerTransferOptions::getPort()} instead.
 	 */
 	public function getPort() : int{
-		return $this->port;
+		return $this->options->getPort();
 	}
 
 	/**
 	 * Sets the destination server port.
+	 *
+	 * @deprecated Use {@link PlayerTransferOptions::setPort()} instead.
 	 */
 	public function setPort(int $port) : void{
-		$this->port = $port;
+		$this->options->setPort($port);
 	}
 
 	/**
 	 * Returns the disconnect reason shown in the server log and on the console.
+	 *
+	 * @deprecated Use {@link PlayerTransferOptions::getDisconnectMessage()} instead.
 	 */
 	public function getMessage() : Translatable|string{
-		return $this->message;
+		return $this->options->getDisconnectMessage();
 	}
 
 	/**
 	 * Sets the disconnect reason shown in the server log and on the console.
+	 *
+	 * @deprecated Use {@link PlayerTransferOptions::setDisconnectMessage()} instead.
 	 */
 	public function setMessage(Translatable|string $message) : void{
-		$this->message = $message;
+		$this->options->setDisconnectMessage($message);
 	}
 }

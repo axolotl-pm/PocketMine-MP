@@ -87,6 +87,7 @@ final class YmlServerProperties{
 	public const NETWORK_ASYNC_COMPRESSION = 'network.async-compression';
 	public const NETWORK_ASYNC_COMPRESSION_THRESHOLD = 'network.async-compression-threshold';
 	public const NETWORK_BATCH_THRESHOLD = 'network.batch-threshold';
+	public const NETWORK_BLOCK_NETWORK_IDS_ARE_HASHES = 'network.block-network-ids-are-hashes';
 	public const NETWORK_COMPRESSION_LEVEL = 'network.compression-level';
 	public const NETWORK_ENABLE_ENCRYPTION = 'network.enable-encryption';
 	public const NETWORK_MAX_MTU_SIZE = 'network.max-mtu-size';
@@ -130,5 +131,6 @@ final class YmlServerProperties{
 	public const TRANSPORT_NETHERNET_KEY_FILE = 'transport.nethernet.key-file';
 	public const TRANSPORT_NETHERNET_MTU = 'transport.nethernet.mtu';
 	public const TRANSPORT_NETHERNET_PORT_RANGE = 'transport.nethernet.port-range';
+	public const TRANSPORT_NETHERNET_SCTP_RECOVERY_PROFILE = 'transport.nethernet.sctp-recovery-profile';
 	public const WORLDS = 'worlds';
 }
