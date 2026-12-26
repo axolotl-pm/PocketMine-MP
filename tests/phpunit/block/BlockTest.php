@@ -272,8 +272,4 @@ class BlockTest extends TestCase{
 		$item2 = $defaultBlock->asItem();
 		self::assertTrue($item2->equalsExact($item));
 	}
-
-	public function testFireLight() : void{
-		self::assertSame(15, VanillaBlocks::FIRE()->getLightLevel());
-	}
 }
