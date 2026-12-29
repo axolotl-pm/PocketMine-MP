@@ -43,7 +43,7 @@ final class RedShrub extends Flowable{
 		return 100;
 	}
 
-	public function onInteract(Item $item, int $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
+	public function onInteract(Item $item, Facing $face, Vector3 $clickVector, ?Player $player = null, array &$returnedItems = []) : bool{
 		if($item instanceof Fertilizer){
 			$faces = Facing::HORIZONTAL;
 			shuffle($faces);
