@@ -29,6 +29,7 @@ use pocketmine\data\runtime\RuntimeDataDescriber;
 use pocketmine\math\Axis;
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\math\Facing;
+use function count;
 
 /**
  * @phpstan-type WallConnectionSet array<Facing::NORTH|Facing::EAST|Facing::SOUTH|Facing::WEST, WallConnectionType>
@@ -97,13 +98,20 @@ class Wall extends Transparent{
 	protected function recalculateConnections() : bool{
 		$changed = 0;
 
-		//TODO: implement tall/short connections - right now we only support short as per pre-1.16
+		$above = $this->getSide(Facing::UP);
+		//small area just above the middle of this wall, used to check which parts of the wall the block above is touching
+		$middle = AxisAlignedBB::one()->contract(3 / 8, 0, 3 / 8)->trim(Facing::UP, 15 / 16)->offset($this->position->x, $this->position->y + 1, $this->position->z);
 
 		foreach(Facing::HORIZONTAL as $facing){
 			$block = $this->getSide($facing);
-			if($block instanceof static || $block instanceof FenceGate || $block instanceof Thin || $block->getSupportType(Facing::opposite($facing)) === SupportType::FULL){
-				if(!isset($this->connections[$facing])){
-					$this->connections[$facing] = WallConnectionType::SHORT;
+			if(
+				$block instanceof static || $block instanceof FenceGate || $block instanceof Thin || $block->getSupportType(Facing::opposite($facing)) === SupportType::FULL ||
+				//unloaded terrain looks like air, so don't disconnect from it
+				(isset($this->connections[$facing]) && !$this->position->getWorld()->isInLoadedTerrain($block->position))
+			){
+				$type = $above->collidesWithBB($middle->offsetTowardsCopy($facing, 3 / 8)) ? WallConnectionType::TALL : WallConnectionType::SHORT;
+				if($this->getConnection($facing) !== $type){
+					$this->connections[$facing] = $type;
 					$changed++;
 				}
 			}elseif(isset($this->connections[$facing])){
@@ -112,9 +120,22 @@ class Wall extends Transparent{
 			}
 		}
 
-		$up = $this->getSide(Facing::UP)->getTypeId() !== BlockTypeIds::AIR;
-		if($up !== $this->post){
-			$this->post = $up;
+		$north = $this->getConnection(Facing::NORTH);
+		$south = $this->getConnection(Facing::SOUTH);
+		$west = $this->getConnection(Facing::WEST);
+		$east = $this->getConnection(Facing::EAST);
+		if(count($this->connections) !== 2 || $north !== $south || $west !== $east){
+			//only a straight wall with both sides at the same height can have no post
+			$post = true;
+		}elseif(($north ?? $west) === WallConnectionType::TALL){
+			//the sides already reach the block above, so a post is only needed to continue the one above
+			$post = $above instanceof Wall && $above->isPost();
+		}else{
+			//torches, signs, etc. don't have collision boxes, but they still need a post to stand on
+			$post = $above->collidesWithBB($middle) || (count($above->getCollisionBoxes()) === 0 && !$above->canBeReplaced());
+		}
+		if($post !== $this->post){
+			$this->post = $post;
 			$changed++;
 		}
 
@@ -131,13 +152,13 @@ class Wall extends Transparent{
 
 		$inset = 0.25;
 		if(
-			!$this->post && //if there is a block on top, it stays as a post
+			!$this->post &&
 			(
 				($north && $south && !$west && !$east) ||
 				(!$north && !$south && $west && $east)
 			)
 		){
-			//If connected to two sides on the same axis but not any others, AND there is not a block on top, there is no post and the wall is thinner
+			//If connected to two sides on the same axis but not any others, AND there is no post, the wall is thinner
 			$inset = 0.3125;
 		}
 
