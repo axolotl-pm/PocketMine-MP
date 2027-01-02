@@ -27,8 +27,11 @@ use Ahc\Json\Comment as CommentedJsonDecoder;
 use pocketmine\utils\Limits;
 use function implode;
 use function in_array;
+use function json_decode;
 use function json_encode;
+use function json_last_error;
 use function strlen;
+use const JSON_ERROR_NONE;
 use const JSON_THROW_ON_ERROR;
 
 final class Skin{
@@ -68,19 +71,26 @@ final class Skin{
 
 		if($geometryData !== ""){
 			try{
-				$decodedGeometry = (new CommentedJsonDecoder())->decode($geometryData);
-			}catch(\RuntimeException $e){
+				//Stripping comments is very slow on large inputs, so only do it if the data isn't already valid JSON
+				$decodedGeometry = json_decode($geometryData);
+				if($decodedGeometry === null && json_last_error() !== JSON_ERROR_NONE){
+					$decodedGeometry = (new CommentedJsonDecoder())->decode($geometryData);
+				}
+
+				/*
+				 * Hack to cut down on network overhead due to skins, by un-pretty-printing geometry JSON.
+				 *
+				 * Mojang, some stupid reason, send every single model for every single skin in the selected skin-pack.
+				 * Not only that, they are pretty-printed.
+				 * TODO: find out what model crap can be safely dropped from the packet (unless it gets fixed first)
+				 *
+				 * This may fail even if decoding succeeded, e.g. numbers too large for a float decode to INF, which
+				 * can't be encoded.
+				 */
+				$geometryData = json_encode($decodedGeometry, JSON_THROW_ON_ERROR);
+			}catch(\RuntimeException | \JsonException $e){
 				throw new InvalidSkinException("Invalid geometry data: " . $e->getMessage(), 0, $e);
 			}
-
-			/*
-			 * Hack to cut down on network overhead due to skins, by un-pretty-printing geometry JSON.
-			 *
-			 * Mojang, some stupid reason, send every single model for every single skin in the selected skin-pack.
-			 * Not only that, they are pretty-printed.
-			 * TODO: find out what model crap can be safely dropped from the packet (unless it gets fixed first)
-			 */
-			$geometryData = json_encode($decodedGeometry, JSON_THROW_ON_ERROR);
 		}
 
 		$this->skinId = $skinId;

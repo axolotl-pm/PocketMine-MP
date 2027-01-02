@@ -137,6 +137,8 @@ class InGamePacketHandler extends PacketHandler{
 	//prevent rejected edits while still mitigating book-bomb attacks
 	private const PAGE_LENGTH_SOFT_LIMIT_CHARS = 512;
 
+	private const MIN_SKIN_CHANGE_INTERVAL = 1.0; //seconds
+
 	protected float $lastRightClickTime = 0.0;
 	protected ?UseItemTransactionData $lastRightClickData = null;
 
@@ -150,6 +152,7 @@ class InGamePacketHandler extends PacketHandler{
 	public bool $forceMoveSync = false;
 
 	protected ?string $lastRequestedFullSkinId = null;
+	protected float $lastSkinChangeTime = 0.0;
 
 	public function __construct(
 		private Player $player,
@@ -260,13 +263,17 @@ class InGamePacketHandler extends PacketHandler{
 
 			$this->inventoryManager->setCurrentItemStackRequestId($useItemTransaction->getRequestId());
 			$this->inventoryManager->addRawPredictedSlotChanges($useItemTransaction->getTransactionData()->getActions());
-			if(!$this->handleUseItemTransaction($useItemTransaction->getTransactionData())){
-				$packetHandled = false;
-				$this->session->getLogger()->debug("Unhandled transaction in PlayerAuthInputPacket (type " . $useItemTransaction->getTransactionData()->getActionType() . ")");
-			}else{
+			try{
+				if(!$this->handleUseItemTransaction($useItemTransaction->getTransactionData())){
+					$packetHandled = false;
+					$this->session->getLogger()->debug("Unhandled transaction in PlayerAuthInputPacket (type " . $useItemTransaction->getTransactionData()->getActionType() . ")");
+				}
+			}finally{
+				//predictions must never outlive the packet that made them, no matter how the transaction went -
+				//they contain unvalidated client data which must not be used outside of packet handling
 				$this->inventoryManager->syncMismatchedPredictedSlotChanges();
+				$this->inventoryManager->setCurrentItemStackRequestId(null);
 			}
-			$this->inventoryManager->setCurrentItemStackRequestId(null);
 		}
 
 		$itemStackRequest = $packet->getItemStackRequest();
@@ -313,18 +320,25 @@ class InGamePacketHandler extends PacketHandler{
 		$this->inventoryManager->setCurrentItemStackRequestId($packet->requestId);
 		$this->inventoryManager->addRawPredictedSlotChanges($packet->trData->getActions());
 
-		if($packet->trData instanceof NormalTransactionData){
-			$result = $this->handleNormalTransaction($packet->trData, $packet->requestId);
-		}elseif($packet->trData instanceof MismatchTransactionData){
-			$this->session->getLogger()->debug("Mismatch transaction received");
-			$this->inventoryManager->requestSyncAll();
-			$result = true;
-		}elseif($packet->trData instanceof UseItemTransactionData){
-			$result = $this->handleUseItemTransaction($packet->trData);
-		}elseif($packet->trData instanceof UseItemOnEntityTransactionData){
-			$result = $this->handleUseItemOnEntityTransaction($packet->trData);
-		}elseif($packet->trData instanceof ReleaseItemTransactionData){
-			$result = $this->handleReleaseItemTransaction($packet->trData);
+		try{
+			if($packet->trData instanceof NormalTransactionData){
+				$result = $this->handleNormalTransaction($packet->trData, $packet->requestId);
+			}elseif($packet->trData instanceof MismatchTransactionData){
+				$this->session->getLogger()->debug("Mismatch transaction received");
+				$this->inventoryManager->requestSyncAll();
+				$result = true;
+			}elseif($packet->trData instanceof UseItemTransactionData){
+				$result = $this->handleUseItemTransaction($packet->trData);
+			}elseif($packet->trData instanceof UseItemOnEntityTransactionData){
+				$result = $this->handleUseItemOnEntityTransaction($packet->trData);
+			}elseif($packet->trData instanceof ReleaseItemTransactionData){
+				$result = $this->handleReleaseItemTransaction($packet->trData);
+			}
+		}catch(\Throwable $e){
+			//predictions must never outlive the packet that made them (see handlePlayerAuthInput())
+			$this->inventoryManager->syncMismatchedPredictedSlotChanges();
+			$this->inventoryManager->setCurrentItemStackRequestId(null);
+			throw $e;
 		}
 
 		$this->inventoryManager->syncMismatchedPredictedSlotChanges();
@@ -828,6 +842,14 @@ class InGamePacketHandler extends PacketHandler{
 	}
 
 	public function handlePlayerSkin(PlayerSkinPacket $packet) : bool{
+		$now = microtime(true);
+		if($now - $this->lastSkinChangeTime < self::MIN_SKIN_CHANGE_INTERVAL){
+			//skins are expensive to validate and are sent to every player on the server
+			$this->session->getLogger()->debug("Refused skin change request, too soon after the previous one");
+			return true;
+		}
+		$this->lastSkinChangeTime = $now;
+
 		if($packet->skin->getFullSkinId() === $this->lastRequestedFullSkinId){
 			//TODO: HACK! In 1.19.60, the client sends its skin back to us if we sent it a skin different from the one
 			//it's using. We need to prevent this from causing a feedback loop.
