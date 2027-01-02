@@ -1,4 +1,4 @@
-Code contributions must be submitted using [GitHub Pull Requests](https://github.com/axolotl-pm/PocketMine-MP/pulls), where they will be reviewed by maintainers.
+Code contributions must be submitted using [GitHub Pull Requests](https://github.com/axolotl-pm/Axolotl-PM/pulls), where they will be reviewed by maintainers.
 
 Small contributions (e.g. minor bug fixes) can be submitted as pull requests directly.
 
@@ -19,8 +19,8 @@ Larger contributions like feature additions should be preceded by a [Change Prop
 - [git](https://git-scm.com/)
 
 ## List of `pocketmine` namespaces which are in other repos
-PocketMine-MP has several dependencies which are independent from the main server code. Most of them use the `pocketmine` namespace.
-Some of these add extra classes to packages which already exist in PocketMine-MP.
+Axolotl-PM has several dependencies which are independent from the main server code. Most of them use the `pocketmine` namespace.
+Some of these add extra classes to packages which already exist in Axolotl-PM.
 
 Take a look at the table below if you can't find the class or function you're looking for.
 
@@ -42,7 +42,7 @@ Take a look at the table below if you can't find the class or function you're lo
 | [axolotl-pm/nethernet](https://github.com/axolotl-pm/NetherNet)             | `pocketmine\nethernet`                                                                                                                   |
 
 ## Choosing a target branch
-PocketMine-MP has three primary branches of development.
+Axolotl-PM has three primary branches of development.
 
 | Type of change                                                                                                      | `stable` |          `minor-next`           | `major-next` |
 |:--------------------------------------------------------------------------------------------------------------------|:--------:|:-------------------------------:|:------------:|
@@ -76,14 +76,14 @@ PocketMine-MP has three primary branches of development.
 
 ## Making a pull request
 The basic procedure to create a pull request is:
-1. [Fork the repository on GitHub](https://github.com/axolotl-pm/PocketMine-MP/fork). This gives you your own copy of the repository to make changes to.
+1. [Fork the repository on GitHub](https://github.com/axolotl-pm/Axolotl-PM/fork). This gives you your own copy of the repository to make changes to.
 2. Create a branch on your fork for your changes.
 3. Make the changes you want to make on this branch.
-4. You can then make a [pull request](https://github.com/axolotl-pm/PocketMine-MP/pull/new) to the project.
+4. You can then make a [pull request](https://github.com/axolotl-pm/Axolotl-PM/pull/new) to the project.
 
 ## Tests and quality checks
 
-PocketMine-MP uses several tools to enforce code quality standards.
+Axolotl-PM uses several tools to enforce code quality standards.
 You can use these tools to check your code locally before you commit, which helps catch mistakes more quickly, and saves both your energy and maintainers' for reviewing logic, instead of formatting, syntax and other boring stuff.
 
 | Tool | Purpose | Installing | Running |
@@ -123,7 +123,7 @@ The following are required as a minimum for pull requests. PRs that don't meet t
 - **Don't make unnecessary changes.** Unnecessary changes make a PR harder to review, more likely to develop conflicts, and more likely to be declined.
 - **Tell us what tests have been done.** Ideally, include PHPUnit tests in your PR. If that's not possible (e.g. for in-game functionality), give details about playtesting (e.g. screenshots and videos).
 - **Code, comments and documentation must be written in American English.**
-- **Code must be in the PocketMine-MP style.**
+- **Code must be in the Axolotl-PM style.**
   - If you use PhpStorm, a `Project` code style is provided, which you can use to automatically format new code.
   - You can also use [`php-cs-fixer`](https://github.com/FriendsOfPHP/PHP-CS-Fixer) to format your code.
 - **Use `final`, `private` and `readonly` wherever possible**. This allows us to change more things later on if needed without breaking plugins (including making things non-final, writable or increasing visibility).
@@ -133,7 +133,7 @@ The following are required as a minimum for pull requests. PRs that don't meet t
 - **Be patient.** Maintainers are often unavailable or busy. Your PR might not receive attention for a while.
 - **Start small.**
   - This helps you get familiar with the codebase, the contribution process, and the expectations of maintainers.
-  - Check out ["Easy task" issues](https://github.com/axolotl-pm/PocketMine-MP/issues?q=is%3Aissue+is%3Aopen+label%3A%22Easy+task%22) on the issues page for something that you could tackle without too much effort.
+  - Check out ["Easy task" issues](https://github.com/axolotl-pm/Axolotl-PM/issues?q=is%3Aissue+is%3Aopen+label%3A%22Easy+task%22) on the issues page for something that you could tackle without too much effort.
 - **Try to keep your PR diff small.** Small PRs can be reviewed and merged much more quickly than bigger ones.
 - **Do not copy-paste other people's code (or code written by AIs like ChatGPT)**. You'll likely be asked to make changes by reviewers. If you don't understand the code you're submitting, your PR is likely to fail.
 - **Do not edit code directly on github.com.** We recommend learning how to use [`git`](https://git-scm.com).
@@ -144,7 +144,7 @@ The following are required as a minimum for pull requests. PRs that don't meet t
 - **Create a new branch on your fork for each pull request.** This allows you to use the same fork to make multiple pull requests at the same time.
 - **Run quality tools like PHPStan locally before you commit.** See the section above about [tests and quality tools](#tests-and-quality-checks).
 
-**Thanks for contributing to PocketMine-MP!**
+**Thanks for contributing to Axolotl-PM!**
 
 ## RFCs / Change Proposals
 Change Proposals are issues or discussions which describe a new feature proposal or behavioural change.

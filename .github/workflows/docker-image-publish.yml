@@ -62,14 +62,18 @@ jobs:
 
       - name: Get name of Docker repository name
         id: docker-repo-name
-        run: echo NAME=$(echo "${GITHUB_REPOSITORY,,}") >> $GITHUB_OUTPUT
+        run: |
+          echo NAME=$(echo "${GITHUB_REPOSITORY,,}") >> $GITHUB_OUTPUT
+          echo LEGACY_NAME=$(echo "${GITHUB_REPOSITORY_OWNER,,}/pocketmine-mp") >> $GITHUB_OUTPUT
 
       - name: Build image for tag
         uses: docker/build-push-action@v7.4.0
         with:
           push: true
           file: ./docker/Dockerfile
-          tags: ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:${{ steps.tag-name.outputs.TAG_NAME }}
+          tags: |
+            ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:${{ steps.tag-name.outputs.TAG_NAME }}
+            ghcr.io/${{ steps.docker-repo-name.outputs.LEGACY_NAME }}:${{ steps.tag-name.outputs.TAG_NAME }}
           build-args: |
             GIT_HASH=${{ github.sha }}
 
@@ -79,7 +83,9 @@ jobs:
         with:
           push: true
           file: ./docker/Dockerfile
-          tags: ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:${{ steps.version.outputs.MAJOR }}
+          tags: |
+            ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:${{ steps.version.outputs.MAJOR }}
+            ghcr.io/${{ steps.docker-repo-name.outputs.LEGACY_NAME }}:${{ steps.version.outputs.MAJOR }}
           build-args: |
             GIT_HASH=${{ github.sha }}
 
@@ -89,7 +95,9 @@ jobs:
         with:
           push: true
           file: ./docker/Dockerfile
-          tags: ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:${{ steps.version.outputs.MINOR }}
+          tags: |
+            ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:${{ steps.version.outputs.MINOR }}
+            ghcr.io/${{ steps.docker-repo-name.outputs.LEGACY_NAME }}:${{ steps.version.outputs.MINOR }}
           build-args: |
             GIT_HASH=${{ github.sha }}
 
@@ -99,6 +107,8 @@ jobs:
         with:
           push: true
           file: ./docker/Dockerfile
-          tags: ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:latest
+          tags: |
+            ghcr.io/${{ steps.docker-repo-name.outputs.NAME }}:latest
+            ghcr.io/${{ steps.docker-repo-name.outputs.LEGACY_NAME }}:latest
           build-args: |
             GIT_HASH=${{ github.sha }}

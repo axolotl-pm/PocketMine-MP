@@ -2,7 +2,7 @@
    "name": "axolotl-pm/pocketmine-mp",
    "description": "A server software for Minecraft: Bedrock Edition written in PHP",
    "type": "project",
-   "homepage": "https://pmmp.io",
+   "homepage": "https://axolotl-pm.org",
    "license": "LGPL-3.0",
    "require": {
       "php": "^8.1",

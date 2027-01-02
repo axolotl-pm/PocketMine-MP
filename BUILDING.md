@@ -6,7 +6,7 @@
 - [`composer`](https://getcomposer.org) available in your shell
 
 ## Custom PHP binaries
-Because PocketMine-MP requires several non-standard PHP extensions and configuration, PMMP provides scripts to build custom binaries for running PocketMine-MP, as well as prebuilt binaries.
+Because Axolotl-PM requires several non-standard PHP extensions and configuration, PMMP provides scripts to build custom binaries for running Axolotl-PM, as well as prebuilt binaries.
 
 - [Prebuilt binaries](https://github.com/pmmp/PHP-Binaries/releases)
 - [Compile scripts](https://github.com/pmmp/php-build-scripts) are provided as a submodule in the path `build/php`
@@ -14,7 +14,7 @@ Because PocketMine-MP requires several non-standard PHP extensions and configura
 If you use a custom binary, you'll need to replace `composer` usages in this guide with `path/to/your/php path/to/your/composer.phar`.
 
 ## Setting up environment
-1. `git clone https://github.com/pmmp/PocketMine-MP.git`
+1. `git clone https://github.com/axolotl-pm/Axolotl-PM.git`
 2. `composer install`
 
 ## Checking out a different branch to build
@@ -29,5 +29,5 @@ Run `composer make-server` using your preferred PHP binary. It'll drop a `Pocket
 
 You can also use the `--out` option to change the output filename.
 
-## Running PocketMine-MP from source code
+## Running Axolotl-PM from source code
 Run `src/PocketMine.php` using your preferred PHP binary.
